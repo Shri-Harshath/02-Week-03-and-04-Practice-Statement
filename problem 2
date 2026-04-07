@@ -1,0 +1,89 @@
+import java.util.Scanner;
+
+class Client {
+    String name;
+    int riskScore;
+    double accountBalance;
+
+    Client(String name, int riskScore, double accountBalance) {
+        this.name = name;
+        this.riskScore = riskScore;
+        this.accountBalance = accountBalance;
+    }
+}
+
+public class ClientRiskRanking {
+
+    static void bubbleSort(Client[] arr, int n) {
+        int swaps = 0;
+
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (arr[j].riskScore > arr[j + 1].riskScore) {
+                    Client temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                    swaps++;
+                }
+            }
+        }
+
+        System.out.println("Bubble (asc):");
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i].name + ":" + arr[i].riskScore + " ");
+        }
+        System.out.println("\nSwaps: " + swaps);
+    }
+
+    static void insertionSort(Client[] arr, int n) {
+        for (int i = 1; i < n; i++) {
+            Client key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 &&
+                    (arr[j].riskScore < key.riskScore ||
+                    (arr[j].riskScore == key.riskScore &&
+                     arr[j].accountBalance < key.accountBalance))) {
+
+                arr[j + 1] = arr[j];
+                j--;
+            }
+            arr[j + 1] = key;
+        }
+
+        System.out.println("Insertion (desc):");
+        for (int i = 0; i < n; i++) {
+            System.out.print(arr[i].name + ":" + arr[i].riskScore + " ");
+        }
+        System.out.println();
+    }
+
+    static void topRisks(Client[] arr, int n) {
+        int limit = Math.min(10, n);
+        System.out.println("Top " + limit + " risks:");
+        for (int i = 0; i < limit; i++) {
+            System.out.print(arr[i].name + "(" + arr[i].riskScore + ") ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        Client[] clients = new Client[n];
+
+        for (int i = 0; i < n; i++) {
+            String name = sc.next();
+            int risk = sc.nextInt();
+            double balance = sc.nextDouble();
+            clients[i] = new Client(name, risk, balance);
+        }
+
+        bubbleSort(clients, n);
+        insertionSort(clients, n);
+        topRisks(clients, n);
+
+        sc.close();
+    }
+}
